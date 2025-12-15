@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Diagnóstico Reforma Laboral - Comfamiliar Risaralda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#004B8D', // Azul Institucional más profundo
+                            orange: '#FF8200', // Naranja vibrante
+                            light: '#F0F4F8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Open Sans"', 'sans-serif'],
+                        header: ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #eef2f6; }
+        
+        /* Estilos de Impresión */
+        @media print {
+            body { background-color: white; margin: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+            .avoid-break { page-break-inside: avoid; }
+            
+            .shadow-2xl, .shadow-lg, .shadow-md, .shadow-sm { box-shadow: none !important; }
+            
+            input, textarea { 
+                border: none !important; 
+                border-bottom: 1px solid #ddd !important;
+                resize: none; 
+                padding: 0 !important;
+                background: transparent !important;
+                color: black !important;
+                font-weight: 500;
+            }
+            textarea { overflow: hidden; }
+            
+            .watermark { opacity: 0.04 !important; }
+            
+            .header-strip { background-color: #004B8D !important; -webkit-print-color-adjust: exact; color: white !important; }
+        }
+
+        /* Estilos de Inputs Oficiales */
+        .input-official {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            background: white;
+            padding: 10px 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            border-radius: 6px;
+            color: #334155;
+        }
+        .input-official:focus { 
+            border-color: #FF8200; 
+            box-shadow: 0 0 0 3px rgba(255, 130, 0, 0.1);
+        }
+        
+        .textarea-official {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            min-height: 80px;
+            outline: none;
+            transition: all 0.3s;
+            color: #334155;
+        }
+        .textarea-official:focus { 
+            border-color: #FF8200; 
+            box-shadow: 0 0 0 3px rgba(255, 130, 0, 0.1);
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #FF8200 0%, #E36F1E 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-right: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(227, 111, 30, 0.2);
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 450px;
+            background-image: url("https://i.imgur.com/yyI6FWO.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+            filter: grayscale(100%);
+        }
+
+        /* Notificación de guardado */
+        #save-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            border-left: 4px solid #10b981;
+            padding: 12px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transform: translateY(100px);
+            transition: transform 0.3s ease-out;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        #save-indicator.visible {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Indicador de Guardado -->
+    <div id="save-indicator" class="no-print">
+        <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+        <span>Cambios guardados automáticamente</span>
+    </div>
+
+    <!-- Botones Flotantes -->
+    <div class="fixed bottom-8 right-8 z-50 no-print flex flex-col gap-3">
+        <button onclick="resetForm()" class="bg-white text-slate-500 hover:text-red-500 px-4 py-3 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center gap-2 font-bold transition-all border border-slate-200 text-xs" title="Borrar todo y empezar de cero">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+        <button onclick="window.print()" class="bg-gradient-to-r from-brand-orange to-orange-600 text-white px-6 py-3 rounded-full shadow-xl hover:shadow-2xl flex items-center gap-3 font-header font-bold transition-all transform hover:-translate-y-1 hover:scale-105 border-2 border-white/20">
+            <i data-lucide="printer" class="w-5 h-5"></i> 
+            <span>Exportar a PDF</span>
+        </button>
+    </div>
+
+    <!-- Contenedor Principal (Hoja) -->
+    <div class="max-w-[21.6cm] mx-auto bg-white shadow-2xl min-h-screen my-8 relative overflow-hidden print:shadow-none print:my-0 print:w-full">
+        
+        <!-- Franja Superior Institucional -->
+        <div class="header-strip bg-brand-blue h-20 w-full flex items-center justify-between px-12 print:px-8 shadow-sm relative z-20">
+            <div class="flex items-center gap-4">
+                <!-- Logo Oficial -->
+                <div class="p-1">
+                    <img src="https://i.imgur.com/yyI6FWO.png" alt="Logo Comfamiliar" class="h-16 w-auto object-contain drop-shadow-md">
+                </div>
+            </div>
+            <div class="text-white/80 text-xs font-medium text-right hidden sm:block">
+                <p>Vigilado Supersubsidio</p>
+                <p class="opacity-70 text-[10px]">Nit: 891.480.000-1</p>
+            </div>
+        </div>
+
+        <!-- Marca de Agua de Fondo -->
+        <div class="watermark"></div>
+
+        <div class="p-12 pt-8 relative z-10 print:p-8">
+            
+            <!-- ENCABEZADO DEL DOCUMENTO -->
+            <header class="flex flex-col md:flex-row justify-between items-end border-b-2 border-slate-200 pb-6 mb-10">
+                <div class="w-full md:w-3/4">
+                    <span class="inline-block bg-blue-50 text-brand-blue text-xs font-bold px-3 py-1 rounded-full mb-3 border border-blue-100">
+                        ANEXO TÉCNICO: FO-COP-002 V2
+                    </span>
+                    <h1 class="text-3xl font-header font-extrabold text-brand-blue leading-tight mb-1">
+                        Ficha de Diagnóstico Institucional
+                    </h1>
+                    <h2 class="text-xl font-header font-semibold text-brand-orange">
+                        Implementación Reforma Laboral - Ley 2466
+                    </h2>
+                </div>
+                <div class="w-full md:w-1/4 text-right mt-4 md:mt-0">
+                    <div class="text-xs text-slate-500 font-medium">
+                        <p>Versión Digital 2.2</p>
+                        <p class="mt-1 text-slate-400 italic">"Compromiso con el bienestar"</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. INFORMACIÓN GENERAL -->
+            <section class="mb-10 avoid-break group">
+                <div class="flex items-center mb-6">
+                    <span class="section-number group-hover:scale-110 transition-transform">1</span>
+                    <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Información General</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 bg-slate-50 p-6 rounded-xl border border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Nombre de la Caja</label>
+                        <div class="relative">
+                            <i data-lucide="building-2" class="absolute left-3 top-3 w-4 h-4 text-brand-blue opacity-50"></i>
+                            <input type="text" id="info_nombre_caja" class="input-official pl-10 font-bold text-brand-blue bg-white" value="Comfamiliar Risaralda" readonly>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Fecha de Elaboración</label>
+                        <input type="date" id="info_fecha" class="input-official text-slate-700 cursor-pointer">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Dirección Sede Principal</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute left-3 top-3 w-4 h-4 text-brand-orange opacity-50"></i>
+                            <input type="text" id="info_direccion" class="input-official pl-10 text-slate-700" value="Pereira, Avenida Circunvalar 3-01" readonly>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Responsable del Documento</label>
+                        <input type="text" id="info_responsable" class="input-official" placeholder="Nombre completo del encargado">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Áreas Participantes</label>
+                        <input type="text" id="info_areas" class="input-official" placeholder="Ej: Jurídica, Talento Humano...">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. METODOLOGÍA -->
+            <section class="mb-10 avoid-break group">
+                <div class="flex items-center mb-4">
+                    <span class="section-number group-hover:scale-110 transition-transform">2</span>
+                    <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Metodología del Diagnóstico</h3>
+                </div>
+                
+                <div class="bg-blue-50/50 rounded-lg p-4 mb-6 border-l-4 border-brand-orange">
+                    <p class="text-sm text-brand-blue italic flex gap-2">
+                        <i data-lucide="info" class="w-5 h-5 flex-shrink-0"></i>
+                        Describa brevemente mesas de trabajo, áreas involucradas y fuentes de información (bases de datos, contratos). No se requiere desarrollo teórico.
+                    </p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">Descripción Operativa (Mesas de trabajo y Áreas)</label>
+                        <textarea id="metodologia_desc" class="textarea-official" placeholder="Describa el proceso metodológico realizado internamente..."></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">Fuentes de Información</label>
+                            <textarea id="metodologia_fuentes" class="textarea-official h-32" placeholder="Listado de bases de datos, actas, contratos revisados..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">Periodo Analizado</label>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 h-32 flex flex-col justify-center">
+                                <label class="text-xs font-bold text-slate-400 uppercase mb-1">Rango de Fechas</label>
+                                <input type="text" id="metodologia_periodo" class="input-official mb-2" placeholder="Ej: Ene 2023 - Dic 2023">
+                                <span class="text-xs text-brand-orange font-medium">* Enfoque estrictamente operativo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. DESARROLLO DE DIAGNÓSTICOS POR EJE -->
+            <section class="mb-10">
+                <div class="flex items-center justify-between mb-6 group">
+                    <div class="flex items-center">
+                        <span class="section-number group-hover:scale-110 transition-transform">3</span>
+                        <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Diagnósticos por Eje (Módulo 1)</h3>
+                    </div>
+                </div>
+
+                <div id="ejes-container">
+                    <!-- Los ejes se cargarán dinámicamente aquí -->
+                </div>
+
+                <button onclick="addEje()" class="no-print w-full py-4 border-2 border-dashed border-brand-blue/20 bg-blue-50/30 text-brand-blue font-header font-bold rounded-xl hover:bg-brand-blue hover:text-white hover:border-transparent flex justify-center items-center gap-2 transition-all duration-300 group">
+                    <i data-lucide="plus-circle" class="group-hover:rotate-90 transition-transform duration-300"></i> 
+                    Agregar Nuevo Eje de Diagnóstico
+                </button>
+            </section>
+
+            <div class="page-break"></div>
+
+            <!-- 4. SÍNTESIS DE BRECHAS -->
+            <section class="mb-10 avoid-break pt-4 group">
+                <div class="flex items-center mb-6">
+                    <span class="section-number group-hover:scale-110 transition-transform">4</span>
+                    <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Síntesis de Brechas Identificadas</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="relative bg-white border border-slate-200 p-5 rounded-xl hover:shadow-lg hover:border-brand-orange/30 transition-all duration-300">
+                        <label class="flex items-center gap-2 font-bold text-sm text-brand-blue mb-3 uppercase tracking-wide">
+                            <i data-lucide="scale" class="text-brand-orange w-4 h-4"></i> Brechas Normativas
+                        </label>
+                        <textarea id="brechas_normativas" class="textarea-official h-32 resize-none" placeholder="Describa las brechas de cumplimiento legal..."></textarea>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 p-5 rounded-xl hover:shadow-lg hover:border-brand-orange/30 transition-all duration-300">
+                        <label class="flex items-center gap-2 font-bold text-sm text-brand-blue mb-3 uppercase tracking-wide">
+                            <i data-lucide="file-signature" class="text-brand-orange w-4 h-4"></i> Brechas Contractuales
+                        </label>
+                        <textarea id="brechas_contractuales" class="textarea-official h-32 resize-none" placeholder="Problemas en modalidades de contratación..."></textarea>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 p-5 rounded-xl hover:shadow-lg hover:border-brand-orange/30 transition-all duration-300">
+                        <label class="flex items-center gap-2 font-bold text-sm text-brand-blue mb-3 uppercase tracking-wide">
+                            <i data-lucide="building" class="text-brand-orange w-4 h-4"></i> Brechas Organizacionales
+                        </label>
+                        <textarea id="brechas_organizacionales" class="textarea-official h-32 resize-none" placeholder="Cultura, estructura, procesos..."></textarea>
+                    </div>
+                    <div class="relative bg-white border border-slate-200 p-5 rounded-xl hover:shadow-lg hover:border-brand-orange/30 transition-all duration-300">
+                        <label class="flex items-center gap-2 font-bold text-sm text-brand-blue mb-3 uppercase tracking-wide">
+                            <i data-lucide="database" class="text-brand-orange w-4 h-4"></i> Brechas de Información
+                        </label>
+                        <textarea id="brechas_informacion" class="textarea-official h-32 resize-none" placeholder="Falta de datos, sistemas desactualizados..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EVIDENCIAS -->
+            <section class="mb-10 avoid-break group">
+                <div class="flex items-center mb-4">
+                    <span class="section-number group-hover:scale-110 transition-transform">5</span>
+                    <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Evidencias Mínimas (Listado)</h3>
+                </div>
+                <div class="relative">
+                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-orange rounded-l-md"></div>
+                    <textarea id="evidencias_listado" class="textarea-official h-48 font-mono text-sm bg-slate-50 pl-6 border-l-0 rounded-l-none" placeholder="• Acta Mesa de Trabajo N° 1 (DD/MM/AAAA)&#10;• Informe Caracterización Contractual Talento Humano&#10;• Concepto Jurídico Interno sobre Ley 2466&#10;• Inventario de OPS actualizado a la fecha..."></textarea>
+                </div>
+            </section>
+
+            <!-- 6. ARTICULACIÓN -->
+            <section class="mb-16 avoid-break group">
+                <div class="flex items-center mb-4">
+                    <span class="section-number group-hover:scale-110 transition-transform">6</span>
+                    <h3 class="font-header font-bold text-brand-blue uppercase text-lg tracking-tight">Articulación con Matriz de Reporte</h3>
+                </div>
+                <textarea id="articulacion_matriz" class="textarea-official h-28" placeholder="Indique qué indicadores de la matriz se soportan en este diagnóstico y cómo se usó la información cualitativa..."></textarea>
+            </section>
+
+            <!-- FIRMAS -->
+            <section class="mt-12 pt-12 border-t border-slate-200 avoid-break">
+                <div class="w-full md:w-1/2 mx-auto text-center">
+                    <div class="border-b-2 border-brand-blue mb-4 h-24 relative">
+                        <p class="absolute bottom-1 left-0 right-0 text-xs text-slate-300 uppercase tracking-[0.5em] opacity-50">Espacio para Firma</p>
+                    </div>
+                    <input type="text" id="firma_nombre" class="text-center font-header font-bold text-brand-blue text-lg w-full outline-none uppercase bg-transparent placeholder-brand-blue/30" placeholder="NOMBRE DEL RESPONSABLE">
+                    <input type="text" id="firma_cargo" class="text-center text-sm font-semibold text-slate-500 w-full outline-none bg-transparent mt-1" placeholder="CARGO DEL FIRMANTE">
+                    <p class="text-xs text-brand-orange mt-2 font-bold uppercase tracking-wide">Firma Autorizada Comfamiliar</p>
+                </div>
+            </section>
+            
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="bg-brand-blue text-white py-6 mt-12 print:hidden">
+            <div class="text-center text-xs opacity-80 font-sans">
+                <p class="font-bold uppercase mb-1">Superintendencia del Subsidio Familiar</p>
+                <p>Formato digital generado para uso exclusivo de <span class="font-bold text-brand-orange">Comfamiliar Risaralda</span></p>
+                <p class="mt-2 text-[10px] opacity-60">Pereira, Risaralda - Colombia | {new Date().getFullYear()}</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- SISTEMA DE PERSISTENCIA Y AUTO-GUARDADO ---
+
+        const STORAGE_KEY = 'comfamiliar_diagnostico_v1';
+        let saveTimeout;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            
+            // Listener global para auto-guardado
+            document.body.addEventListener('input', (e) => {
+                if(e.target.matches('input, textarea')) {
+                    // Ajuste de altura automático
+                    if (e.target.tagName.toLowerCase() === 'textarea') {
+                        e.target.style.height = 'auto';
+                        e.target.style.height = (e.target.scrollHeight) + 'px';
+                    }
+                    // Debounce para guardar
+                    clearTimeout(saveTimeout);
+                    saveTimeout = setTimeout(saveData, 1000);
+                }
+            });
+        });
+
+        function saveData() {
+            const data = {
+                static: {},
+                axes: []
+            };
+
+            // 1. Guardar inputs estáticos por ID
+            const staticInputs = document.querySelectorAll('[id]:not([id^="axis-"])');
+            staticInputs.forEach(input => {
+                data.static[input.id] = input.value;
+            });
+
+            // 2. Guardar ejes dinámicos
+            const axesContainer = document.getElementById('ejes-container');
+            const axisCards = axesContainer.children;
+            
+            for (let card of axisCards) {
+                const inputs = card.querySelectorAll('input, textarea');
+                const axisData = {
+                    name: inputs[0].value,
+                    alcance: inputs[1].value,
+                    h1: inputs[2].value,
+                    h2: inputs[3].value,
+                    h3: inputs[4].value,
+                    concl: inputs[5].value
+                };
+                data.axes.push(axisData);
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            showSaveIndicator();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) {
+                // Si no hay datos, crear un eje vacío por defecto
+                addEje();
+                return;
+            }
+
+            try {
+                const data = JSON.parse(saved);
+
+                // 1. Cargar inputs estáticos
+                for (const [id, value] of Object.entries(data.static)) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.value = value;
+                        // Ajustar altura si es textarea
+                        if(el.tagName === 'TEXTAREA') {
+                            el.style.height = 'auto';
+                            el.style.height = (el.scrollHeight) + 'px';
+                        }
+                    }
+                }
+
+                // 2. Cargar ejes
+                const container = document.getElementById('ejes-container');
+                container.innerHTML = ''; // Limpiar
+                
+                if (data.axes && data.axes.length > 0) {
+                    data.axes.forEach(axisData => addEje(axisData));
+                } else {
+                    addEje();
+                }
+
+            } catch (e) {
+                console.error("Error cargando datos", e);
+                addEje();
+            }
+        }
+
+        function resetForm() {
+            if(confirm('¿Estás seguro de BORRAR TODO el formulario? Esta acción no se puede deshacer.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('save-indicator');
+            indicator.classList.add('visible');
+            setTimeout(() => {
+                indicator.classList.remove('visible');
+            }, 2000);
+        }
+
+        // --- LÓGICA DE EJES DINÁMICOS ---
+
+        function addEje(data = null) {
+            const container = document.getElementById('ejes-container');
+            const newEje = document.createElement('div');
+            newEje.className = 'bg-white border border-slate-200 shadow-lg rounded-xl p-8 mb-8 avoid-break relative group/card hover:border-brand-blue/30 transition-all animate-fade-in';
+            
+            // Valores por defecto o cargados
+            const v = data || { name: '', alcance: '', h1: '', h2: '', h3: '', concl: '' };
+
+            newEje.innerHTML = `
+                <div class="absolute top-4 right-4 no-print opacity-0 group-hover/card:opacity-100 transition-opacity">
+                    <button onclick="removeEje(this)" class="bg-white text-red-500 border border-red-100 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+                        <i data-lucide="trash-2" width="14"></i> Eliminar
+                    </button>
+                </div>
+                
+                <div class="mb-6 pb-2 border-b border-slate-100">
+                    <label class="block text-xs font-bold text-brand-orange uppercase mb-1 tracking-wider">Nombre del Eje / Componente</label>
+                    <input type="text" class="w-full text-xl font-header font-bold text-brand-blue placeholder-slate-300 focus:outline-none bg-transparent" placeholder="EJ: FORMALIZACIÓN LABORAL" value="${v.name}">
+                </div>
+
+                <div class="grid gap-6">
+                    <div>
+                        <label class="flex items-center gap-2 font-bold text-sm text-slate-700 mb-2">
+                            <span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">A</span> 
+                            Alcance del Diagnóstico
+                        </label>
+                        <textarea class="textarea-official bg-slate-50/50" placeholder="¿Qué se revisó y con qué objetivo?">${v.alcance}</textarea>
+                    </div>
+                    
+                    <div class="bg-blue-50/30 p-6 rounded-xl border border-blue-100/50">
+                        <label class="flex items-center gap-2 font-bold text-sm text-brand-blue mb-4">
+                            <span class="bg-brand-blue text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">B</span>
+                            Principales Hallazgos
+                        </label>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-3 w-1.5 h-1.5 rounded-full bg-brand-orange flex-shrink-0"></div>
+                                <input type="text" class="input-official" placeholder="1. Situación identificada..." value="${v.h1}">
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="mt-3 w-1.5 h-1.5 rounded-full bg-brand-orange flex-shrink-0"></div>
+                                <input type="text" class="input-official" placeholder="2. Brechas frente a la Ley 2466..." value="${v.h2}">
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="mt-3 w-1.5 h-1.5 rounded-full bg-brand-orange flex-shrink-0"></div>
+                                <input type="text" class="input-official" placeholder="3. Riesgos relevantes (si aplica)..." value="${v.h3}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-bold text-sm text-slate-700 mb-2">
+                            <span class="bg-slate-200 text-slate-600 w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold">C</span>
+                            Conclusiones Operativas
+                        </label>
+                        <textarea class="textarea-official bg-slate-50/50" placeholder="Implicaciones para la Caja y relación con indicadores...">${v.concl}</textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newEje);
+            lucide.createIcons();
+            
+            // Ajustar altura de textareas recién creados si tienen contenido
+            newEje.querySelectorAll('textarea').forEach(ta => {
+                if(ta.value) {
+                    ta.style.height = 'auto';
+                    ta.style.height = (ta.scrollHeight) + 'px';
+                }
+            });
+
+            // Auto focus solo si es nuevo (sin datos)
+            if(!data) {
+                newEje.querySelector('input').focus();
+                saveData(); // Guardar estructura nueva
+            }
+        }
+
+        function removeEje(button) {
+            if(confirm('¿Está seguro de eliminar este eje de diagnóstico?')) {
+                button.closest('.group\\/card').remove();
+                saveData(); // Guardar eliminación
+            }
+        }
+    </script>
+</body>
+</html>
